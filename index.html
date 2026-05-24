@@ -1,605 +1,438 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Defani Arman Alfitriansyah</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0d1117;
-    --surface: #161b22;
-    --border: #30363d;
-    --text: #e6edf3;
-    --muted: #8b949e;
-    --green: #3fb950;
-    --green-dim: #238636;
-    --blue: #58a6ff;
-    --orange: #d29922;
-    --red: #f85149;
-    --purple: #bc8cff;
-    --accent: #10b981;
-  }
+:root{
+  --bg:#0d1117;--surface:#161b22;--surface2:#1c2128;--border:#30363d;--border2:#21262d;
+  --text:#e6edf3;--muted:#8b949e;--dim:#484f58;
+  --green:#3fb950;--blue:#58a6ff;--orange:#d29922;--purple:#bc8cff;--accent:#10b981;--red:#f85149;
+  --glow:rgba(16,185,129,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.75;overflow-x:hidden;}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+/* SCANLINE subtle texture */
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px);pointer-events:none;z-index:9999;}
 
-  html { scroll-behavior: smooth; }
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:50px;
+  background:rgba(13,17,23,0.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:space-between;padding:0 2rem;}
+.nav-brand{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.08em;display:flex;align-items:center;gap:8px;}
+.nav-brand span{color:var(--muted);font-weight:400;}
+.nav-right{display:flex;align-items:center;gap:1.2rem;}
+.nav-links{display:flex;gap:1.2rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:11px;transition:color .2s;letter-spacing:.04em;}
+.nav-links a:hover{color:var(--text);}
+.lang-toggle{display:flex;gap:0;border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+.lang-btn{padding:3px 10px;font-size:10px;font-family:'JetBrains Mono',monospace;border:none;background:none;color:var(--muted);cursor:pointer;transition:all .2s;font-weight:500;letter-spacing:.05em;}
+.lang-btn.active{background:var(--accent);color:#000;}
 
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    line-height: 1.7;
-  }
+/* MAIN */
+main{max-width:860px;margin:0 auto;padding:70px 2rem 4rem;}
 
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    background: rgba(13,17,23,0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 2rem;
-    height: 52px;
-  }
+/* SECTION */
+section{margin-bottom:3.5rem;}
 
-  .nav-logo {
-    color: var(--green);
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 0.05em;
-  }
+/* GLOWING HEADER LINE */
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:1.4rem;padding-bottom:10px;border-bottom:1px solid var(--border2);}
+.sec-head-prefix{color:var(--dim);font-size:12px;}
+.sec-head h2{font-size:14px;font-weight:700;color:var(--text);}
+.sec-head-line{flex:1;height:1px;background:linear-gradient(to right,var(--border),transparent);}
 
-  .nav-links {
-    display: flex;
-    gap: 1.5rem;
-    list-style: none;
-  }
+/* HERO */
+.hero{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start;padding-bottom:2.5rem;border-bottom:1px solid var(--border2);margin-bottom:2.5rem;}
+.avatar-wrap{position:relative;}
+.avatar-wrap img{width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid var(--border);display:block;filter:grayscale(30%);}
+.avatar-ring{position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--accent);opacity:.3;}
+.hero-info h1{font-size:20px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.hero-sub{color:var(--muted);font-size:11px;margin-bottom:8px;line-height:1.5;}
+.hero-location{color:var(--dim);font-size:11px;display:flex;align-items:center;gap:5px;margin-bottom:12px;}
+.hero-location svg{width:12px;height:12px;}
 
-  .nav-links a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 12px;
-    transition: color 0.2s;
-  }
+/* BADGES */
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:4px;font-size:10px;font-weight:500;text-decoration:none;border:1px solid var(--border);color:var(--muted);background:var(--surface);transition:all .2s;letter-spacing:.03em;}
+.badge:hover{border-color:var(--accent);color:var(--accent);background:var(--glow);}
+.badge-icon{width:12px;height:12px;opacity:.7;}
 
-  .nav-links a:hover { color: var(--text); }
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:1.2rem;}
+.stat-card{background:var(--surface);border:1px solid var(--border2);border-radius:6px;padding:10px 12px;text-align:center;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);opacity:.5;}
+.stat-card.gh::before{background:var(--purple);}
+.stat-card.tiktok::before{background:#ff0050;}
+.stat-card.linkedin::before{background:#0077b5;}
+.stat-card.ig::before{background:#e4405f;}
+.stat-card.yt::before{background:#ff0000;}
+.stat-val{font-size:18px;font-weight:700;color:var(--text);display:block;font-family:'Inter',sans-serif;}
+.stat-lbl{font-size:10px;color:var(--muted);display:block;margin-top:2px;}
+.stat-live{font-size:9px;color:var(--accent);display:block;margin-top:1px;letter-spacing:.05em;}
+.stat-live.manual{color:var(--dim);}
 
-  /* MAIN LAYOUT */
-  main {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 88px 2rem 4rem;
-  }
+/* ABOUT */
+.about-body{color:var(--muted);font-size:12px;line-height:1.85;font-family:'Inter',sans-serif;}
+.about-body p{margin-bottom:.9rem;}
 
-  /* SECTIONS */
-  section {
-    margin-bottom: 3.5rem;
-  }
+/* TERMINAL BLOCK */
+.term{background:var(--surface);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin:1rem 0;}
+.term-bar{background:var(--surface2);padding:7px 12px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border2);}
+.term-dot{width:10px;height:10px;border-radius:50%;}
+.term-dot.r{background:#f85149;opacity:.7;}
+.term-dot.y{background:#d29922;opacity:.7;}
+.term-dot.g{background:#3fb950;opacity:.7;}
+.term-file{color:var(--dim);font-size:10px;margin-left:auto;letter-spacing:.05em;}
+.term-body{padding:.9rem 1.2rem;font-size:11.5px;line-height:1.9;overflow-x:auto;}
+.tc{color:var(--green);}
+.tf{color:var(--blue);}
+.tv{color:var(--orange);}
+.tc2{color:var(--purple);}
+.tc3{color:var(--accent);}
 
-  /* HEADER SECTION */
-  .hero {
-    display: flex;
-    gap: 2rem;
-    align-items: flex-start;
-    padding-bottom: 2.5rem;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 2rem;
-  }
+/* EXPERIENCE TIMELINE */
+.timeline{padding-left:1rem;border-left:1px solid var(--border2);}
+.tl-item{position:relative;margin-bottom:2rem;padding-left:1.2rem;}
+.tl-item::before{content:'';position:absolute;left:-1.35rem;top:7px;width:7px;height:7px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);}
+.tl-org{display:flex;align-items:center;gap:7px;margin-bottom:2px;}
+.tl-logo{height:18px;width:auto;object-fit:contain;opacity:.8;filter:grayscale(60%);}
+.tl-org-name{color:var(--blue);font-size:11px;font-weight:600;}
+.tl-role{color:var(--text);font-size:12px;font-weight:700;margin-bottom:1px;}
+.tl-date{color:var(--dim);font-size:10px;margin-bottom:4px;letter-spacing:.04em;}
+.tl-desc{color:var(--muted);font-size:11.5px;font-family:'Inter',sans-serif;line-height:1.7;}
+.tl-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.tag{font-size:10px;padding:2px 7px;border-radius:3px;background:var(--surface2);border:1px solid var(--border2);color:var(--muted);}
 
-  .avatar-wrap {
-    flex-shrink: 0;
-  }
+/* STACK TABLE */
+.stack-wrap{overflow-x:auto;}
+.stack-table{width:100%;border-collapse:collapse;font-size:11.5px;white-space:nowrap;}
+.stack-table th{text-align:left;color:var(--green);padding:7px 10px;border-bottom:1px solid var(--border);font-weight:600;background:var(--surface2);}
+.stack-table td{padding:7px 10px;border-bottom:1px solid var(--border2);color:var(--muted);vertical-align:top;}
+.stack-table td:first-child{color:var(--accent);font-weight:600;white-space:nowrap;}
+.pill{display:inline-block;background:var(--surface2);border:1px solid var(--border2);border-radius:3px;padding:1px 6px;font-size:10px;margin:2px 1px;color:var(--text);}
 
-  .avatar-wrap img {
-    width: 88px;
-    height: 88px;
-    border-radius: 50%;
-    border: 2px solid var(--border);
-    object-fit: cover;
-    filter: grayscale(100%);
-  }
+/* PROJECTS GRID */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.proj-card{background:var(--surface);border:1px solid var(--border2);border-radius:7px;padding:1rem;text-decoration:none;color:inherit;transition:all .2s;display:block;position:relative;overflow:hidden;}
+.proj-card::after{content:'';position:absolute;inset:0;border-radius:7px;border:1px solid var(--accent);opacity:0;transition:opacity .2s;}
+.proj-card:hover::after{opacity:1;}
+.proj-card:hover{background:var(--surface2);}
+.proj-type{font-size:10px;color:var(--dim);margin-bottom:4px;letter-spacing:.07em;}
+.proj-title{color:var(--blue);font-size:12px;font-weight:700;margin-bottom:5px;}
+.proj-desc{color:var(--muted);font-size:11px;font-family:'Inter',sans-serif;line-height:1.6;margin-bottom:8px;}
+.proj-foot{display:flex;align-items:center;justify-content:space-between;}
+.proj-stack{color:var(--accent);font-size:10px;}
+.proj-arrow{color:var(--dim);font-size:14px;}
 
-  .hero-text h1 {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 4px;
-  }
+/* GEE APPS */
+.app-list{display:flex;flex-direction:column;gap:8px;}
+.app-item{background:var(--surface);border:1px solid var(--border2);border-radius:6px;padding:10px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;text-decoration:none;color:inherit;transition:all .2s;}
+.app-item:hover{border-color:var(--accent);background:var(--surface2);}
+.app-icon{font-size:15px;margin-top:1px;}
+.app-name{color:var(--blue);font-size:12px;font-weight:700;margin-bottom:2px;}
+.app-desc{color:var(--muted);font-size:11px;font-family:'Inter',sans-serif;line-height:1.5;}
+.app-stack{color:var(--dim);font-size:10px;}
+.app-ext{color:var(--dim);font-size:12px;margin-top:2px;}
 
-  .pronouns {
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 6px;
-  }
+/* CERT GRID */
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.cert-card{background:var(--surface);border:1px solid var(--border2);border-radius:6px;padding:10px 12px;position:relative;overflow:hidden;}
+.cert-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);}
+.cert-card.esri::before{background:var(--blue);}
+.cert-card.google::before{background:#4285f4;}
+.cert-card.ms::before{background:#0078d4;}
+.cert-card.fao::before{background:var(--green);}
+.cert-card.klhk::before{background:var(--orange);}
+.cert-card.fpli::before{background:var(--purple);}
+.cert-card.ibm::before{background:#1f70c1;}
+.cert-card.cogn::before{background:var(--accent);}
+.cert-name{color:var(--text);font-size:11.5px;font-weight:600;margin-bottom:2px;padding-left:8px;}
+.cert-issuer{color:var(--accent);font-size:10px;padding-left:8px;}
+.cert-date{color:var(--dim);font-size:10px;padding-left:8px;}
 
-  .tagline {
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 10px;
-    line-height: 1.5;
-  }
+/* RESEARCH INTERESTS */
+.ri-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;}
+.ri-card{background:var(--surface);border:1px solid var(--border2);border-radius:6px;padding:10px 12px;display:flex;align-items:flex-start;gap:8px;}
+.ri-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px;}
+.ri-text{color:var(--muted);font-size:11.5px;font-family:'Inter',sans-serif;line-height:1.5;}
 
-  .location {
-    color: var(--muted);
-    font-size: 12px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    margin-bottom: 14px;
-  }
+/* FOOTER */
+footer{border-top:1px solid var(--border2);padding:2rem 0 1rem;text-align:center;color:var(--dim);font-size:10px;letter-spacing:.04em;}
+.footer-quote{color:var(--accent);margin-bottom:4px;font-size:11px;}
 
-  /* BADGES / LINKS */
-  .badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 10px;
-  }
+/* MOBILE */
+@media(max-width:640px){
+  nav{padding:0 1rem;}
+  .nav-links{display:none;}
+  main{padding:70px 1rem 3rem;}
+  .hero{grid-template-columns:1fr;gap:1rem;}
+  .proj-grid,.cert-grid{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:repeat(3,1fr);}
+}
 
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 3px 10px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 500;
-    text-decoration: none;
-    border: 1px solid var(--border);
-    color: var(--text);
-    background: var(--surface);
-    transition: border-color 0.2s, color 0.2s;
-  }
+/* CURSOR BLINK */
+.cursor{display:inline-block;width:2px;height:13px;background:var(--accent);vertical-align:middle;animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
 
-  .badge:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* MD-STYLE HEADINGS */
-  .md-h2 {
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--text);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 8px;
-    margin-bottom: 1.2rem;
-  }
-
-  .md-h2::before {
-    content: '## ';
-    color: var(--muted);
-    font-weight: 400;
-  }
-
-  .md-h3 {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--blue);
-    margin-bottom: 0.5rem;
-    margin-top: 1.2rem;
-  }
-
-  .md-h3::before {
-    content: '### ';
-    color: var(--muted);
-    font-weight: 400;
-  }
-
-  /* ABOUT */
-  .about-text {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.8;
-    font-family: 'Inter', sans-serif;
-  }
-
-  .about-text p { margin-bottom: 0.9rem; }
-
-  /* CONSOLE BLOCK */
-  .console-block {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 1rem 1.2rem;
-    font-size: 12px;
-    color: var(--muted);
-    overflow-x: auto;
-    margin: 1rem 0;
-  }
-
-  .console-block .cmd { color: var(--green); }
-  .console-block .flag { color: var(--blue); }
-  .console-block .val { color: var(--orange); }
-
-  /* EXPERIENCE TIMELINE */
-  .timeline {
-    position: relative;
-    padding-left: 1.2rem;
-    border-left: 1px solid var(--border);
-  }
-
-  .timeline-item {
-    position: relative;
-    margin-bottom: 1.8rem;
-    padding-left: 1rem;
-  }
-
-  .timeline-item::before {
-    content: '';
-    position: absolute;
-    left: -1.42rem;
-    top: 6px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: 2px solid var(--bg);
-  }
-
-  .timeline-org {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 2px;
-  }
-
-  .org-logo {
-    height: 20px;
-    width: auto;
-    opacity: 0.85;
-    filter: grayscale(80%);
-    object-fit: contain;
-  }
-
-  .org-name {
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 600;
-  }
-
-  .timeline-role {
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 600;
-  }
-
-  .timeline-date {
-    color: var(--muted);
-    font-size: 11px;
-    margin-bottom: 4px;
-  }
-
-  .timeline-desc {
-    color: var(--muted);
-    font-size: 12px;
-    font-family: 'Inter', sans-serif;
-    line-height: 1.7;
-  }
-
-  /* TECH STACK TABLE */
-  .stack-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 12px;
-  }
-
-  .stack-table th {
-    text-align: left;
-    color: var(--green);
-    padding: 6px 10px;
-    border-bottom: 1px solid var(--border);
-    font-weight: 500;
-  }
-
-  .stack-table td {
-    padding: 8px 10px;
-    border-bottom: 1px solid var(--border);
-    color: var(--muted);
-    vertical-align: top;
-  }
-
-  .stack-table td:first-child {
-    color: var(--text);
-    font-weight: 500;
-    white-space: nowrap;
-  }
-
-  .tag {
-    display: inline-block;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 1px 7px;
-    font-size: 11px;
-    margin: 2px;
-    color: var(--text);
-  }
-
-  /* PROJECTS GRID */
-  .project-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .project-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 1rem;
-    text-decoration: none;
-    color: inherit;
-    transition: border-color 0.2s;
-    display: block;
-  }
-
-  .project-card:hover { border-color: var(--accent); }
-
-  .project-icon { font-size: 18px; margin-bottom: 6px; }
-
-  .project-title {
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .project-desc {
-    color: var(--muted);
-    font-size: 11px;
-    font-family: 'Inter', sans-serif;
-    line-height: 1.6;
-    margin-bottom: 8px;
-  }
-
-  .project-stack {
-    color: var(--green);
-    font-size: 10px;
-  }
-
-  /* GEE APPS */
-  .app-list { display: flex; flex-direction: column; gap: 10px; }
-
-  .app-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 10px 14px;
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    text-decoration: none;
-    color: inherit;
-    transition: border-color 0.2s;
-  }
-
-  .app-item:hover { border-color: var(--accent); }
-
-  .app-emoji { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
-
-  .app-info .app-name {
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 700;
-    margin-bottom: 2px;
-  }
-
-  .app-info .app-desc {
-    color: var(--muted);
-    font-size: 11px;
-    font-family: 'Inter', sans-serif;
-    line-height: 1.5;
-  }
-
-  /* CERTIFICATIONS */
-  .cert-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .cert-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 10px 12px;
-    font-size: 12px;
-  }
-
-  .cert-name { color: var(--text); font-weight: 600; margin-bottom: 2px; }
-  .cert-issuer { color: var(--accent); font-size: 11px; }
-  .cert-date { color: var(--muted); font-size: 11px; }
-
-  /* FOOTER */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 2rem 0 1rem;
-    text-align: center;
-    color: var(--muted);
-    font-size: 11px;
-  }
-
-  footer .tagline-footer {
-    color: var(--green);
-    margin-bottom: 4px;
-  }
-
-  /* INLINE CODE */
-  code {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    padding: 1px 5px;
-    font-size: 11px;
-    color: var(--orange);
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 600px) {
-    .hero { flex-direction: column; }
-    .project-grid { grid-template-columns: 1fr; }
-    .cert-grid { grid-template-columns: 1fr; }
-    nav { padding: 0 1rem; }
-    main { padding: 72px 1rem 3rem; }
-    .nav-links { gap: 0.8rem; }
-  }
+/* I18N */
+[data-en],[data-id]{display:none;}
+body.lang-en [data-en]{display:inline;}
+body.lang-id [data-id]{display:inline;}
+[data-en-block],[data-id-block]{display:none;}
+body.lang-en [data-en-block]{display:block;}
+body.lang-id [data-id-block]{display:block;}
+[data-en-flex],[data-id-flex]{display:none;}
+body.lang-en [data-en-flex]{display:flex;}
+body.lang-id [data-id-flex]{display:flex;}
 </style>
 </head>
-<body>
+<body class="lang-en">
 
 <nav>
-  <div class="nav-logo">> defani.portfolio</div>
-  <ul class="nav-links">
-    <li><a href="#about">about</a></li>
-    <li><a href="#experience">experience</a></li>
-    <li><a href="#stack">stack</a></li>
-    <li><a href="#projects">projects</a></li>
-    <li><a href="#certs">certs</a></li>
-  </ul>
+  <div class="nav-brand"><span>~/</span>defani<span>.portfolio</span><div class="cursor"></div></div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#about"><span data-en>about</span><span data-id>tentang</span></a></li>
+      <li><a href="#experience"><span data-en>experience</span><span data-id>pengalaman</span></a></li>
+      <li><a href="#research"><span data-en>research</span><span data-id>riset</span></a></li>
+      <li><a href="#stack">stack</a></li>
+      <li><a href="#projects"><span data-en>projects</span><span data-id>proyek</span></a></li>
+      <li><a href="#certs"><span data-en>certs</span><span data-id>sertifikat</span></a></li>
+    </ul>
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('id')">ID</button>
+    </div>
+  </div>
 </nav>
 
 <main>
 
-  <!-- HERO -->
-  <section class="hero">
-    <div class="avatar-wrap">
-      <img src="89701340.png" alt="Defani Arman Alfitriansyah" />
+<!-- HERO -->
+<section class="hero">
+  <div class="avatar-wrap">
+    <img src="89701340.png" alt="Defani Arman Alfitriansyah"/>
+    <div class="avatar-ring"></div>
+  </div>
+  <div class="hero-info">
+    <h1>Defani Arman Alfitriansyah</h1>
+    <div class="hero-sub">
+      <span data-en>Final Year Forestry Student &middot; Remote Sensing Analyst &middot; Ecological Modeling &middot; Forest Carbon &middot; Python &amp; R Enthusiast</span>
+      <span data-id>Mahasiswa Tingkat Akhir Kehutanan &middot; Analis Penginderaan Jauh &middot; Pemodelan Ekologi &middot; Karbon Hutan &middot; Penggiat Python &amp; R</span>
     </div>
-    <div class="hero-text">
-      <h1>Defani Arman Alfitriansyah</h1>
-      <div class="pronouns">He/Him</div>
-      <div class="tagline">Final Year Forestry Student · Remote Sensing Analyst · Ecological Modeling · Forest Carbon · Python & R Programming Enthusiast</div>
-      <div class="location">📍 Kuningan, Jawa Barat, Indonesia</div>
-      <div class="badges">
-        <a class="badge" href="https://linkedin.com/in/defaniarmanalfitriansyah" target="_blank">LinkedIn</a>
-        <a class="badge" href="https://github.com/Defani" target="_blank">GitHub</a>
-        <a class="badge" href="https://medium.com/@defaniarman" target="_blank">Medium</a>
-        <a class="badge" href="https://www.kaggle.com/defani123" target="_blank">Kaggle</a>
-        <a class="badge" href="https://rpubs.com/defanii" target="_blank">RPubs</a>
-        <a class="badge" href="https://www.behance.net/defaniarman" target="_blank">Behance</a>
-        <a class="badge" href="https://tiktok.com/@defaniarman" target="_blank">TikTok</a>
-        <a class="badge" href="https://lynk.id/defanii" target="_blank">Portfolio</a>
-        <a class="badge" href="mailto:defaniarman@gmail.com">Email</a>
-      </div>
+    <div class="hero-location">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Kuningan, Jawa Barat, Indonesia
     </div>
-  </section>
+    <div class="badges">
+      <a class="badge" href="https://linkedin.com/in/defaniarmanalfitriansyah" target="_blank">LinkedIn</a>
+      <a class="badge" href="https://github.com/Defani" target="_blank">GitHub</a>
+      <a class="badge" href="https://medium.com/@defaniarman" target="_blank">Medium</a>
+      <a class="badge" href="https://www.kaggle.com/defani123" target="_blank">Kaggle</a>
+      <a class="badge" href="https://rpubs.com/defanii" target="_blank">RPubs</a>
+      <a class="badge" href="https://www.behance.net/defaniarman" target="_blank">Behance</a>
+      <a class="badge" href="https://tiktok.com/@defaniarman" target="_blank">TikTok</a>
+      <a class="badge" href="https://www.instagram.com/de.fanii" target="_blank">Instagram</a>
+      <a class="badge" href="https://lynk.id/defanii" target="_blank">lynk.id</a>
+      <a class="badge" href="mailto:defaniarman@gmail.com">defaniarman@gmail.com</a>
+    </div>
+  </div>
+</section>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="md-h2">About Me</div>
-    <div class="about-text">
+<!-- STATS -->
+<section id="stats">
+  <div class="sec-head">
+    <span class="sec-head-prefix">##</span>
+    <h2><span data-en>Social Stats</span><span data-id>Statistik Sosial</span></h2>
+    <div class="sec-head-line"></div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card gh">
+      <span class="stat-val" id="gh-stars">—</span>
+      <span class="stat-lbl">GitHub Stars</span>
+      <span class="stat-live" id="gh-live">● live</span>
+    </div>
+    <div class="stat-card gh">
+      <span class="stat-val" id="gh-repos">—</span>
+      <span class="stat-lbl">Public Repos</span>
+      <span class="stat-live" id="gh-repos-live">● live</span>
+    </div>
+    <div class="stat-card tiktok">
+      <span class="stat-val" id="tt-followers">2.1K+</span>
+      <span class="stat-lbl">TikTok Followers</span>
+      <span class="stat-live manual">↻ update src</span>
+    </div>
+    <div class="stat-card tiktok">
+      <span class="stat-val" id="tt-likes">51.2K+</span>
+      <span class="stat-lbl">TikTok Likes</span>
+      <span class="stat-live manual">↻ update src</span>
+    </div>
+    <div class="stat-card ig">
+      <span class="stat-val" id="ig-followers">—</span>
+      <span class="stat-lbl">Instagram</span>
+      <span class="stat-live manual">↻ update src</span>
+    </div>
+    <div class="stat-card linkedin">
+      <span class="stat-val" id="li-followers">—</span>
+      <span class="stat-lbl">LinkedIn</span>
+      <span class="stat-live manual">↻ update src</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-head">
+    <span class="sec-head-prefix">##</span>
+    <h2><span data-en>About Me</span><span data-id>Tentang Saya</span></h2>
+    <div class="sec-head-line"></div>
+  </div>
+  <div class="about-body">
+    <span data-en-block>
       <p>I am a final-year Forestry student at Universitas Kuningan focusing on remote sensing for forestry, particularly carbon modeling and ecological modeling. My research involves carbon stock estimation using Sentinel-2 indices and developing a Google Earth Engine (GEE) application for mangrove above-ground biomass monitoring in Subang Regency.</p>
       <p>I completed an internship at the Forum Pohon Langka Indonesia (FPLI) as a rare tree surveyor and contributed to nursery management for conservation and restoration programs. I also worked on a remote sensing project identifying priority areas for ecological restoration, served as an ecology trip guide, and delivered training on mapping workflows for rare tree surveys.</p>
-      <p>Previously, I joined the MBKM internship with the Ministry of Environment and Forestry (KLHK) as a Social Forestry Facilitator in North Sumatra. I assisted community-based forest management and developed a spatial database for HKM Muara Indah Jaya Mandiri to support planning and monitoring.</p>
-      <p>I also create educational content about GIS, remote sensing, and ecological data analysis using GEE, geemap, Python, and R — reaching 2,100+ followers and 51K+ likes on TikTok.</p>
+      <p>Previously, I joined the MBKM internship with the Ministry of Environment and Forestry (KLHK) as a Social Forestry Facilitator in North Sumatra — assisting community-based forest management and developing a spatial database for HKM Muara Indah Jaya Mandiri. I also create educational content about GIS, remote sensing, and ecological data analysis, reaching 2,100+ followers and 51K+ likes on TikTok.</p>
+    </span>
+    <span data-id-block>
+      <p>Saya adalah mahasiswa tingkat akhir Kehutanan di Universitas Kuningan yang berfokus pada penginderaan jauh untuk kehutanan, khususnya pemodelan karbon dan pemodelan ekologi. Penelitian saya melibatkan estimasi stok karbon menggunakan indeks Sentinel-2 dan pengembangan aplikasi Google Earth Engine (GEE) untuk pemantauan biomassa atas permukaan mangrove di Kabupaten Subang.</p>
+      <p>Saya menyelesaikan magang di Forum Pohon Langka Indonesia (FPLI) sebagai surveyor pohon langka dan berkontribusi pada manajemen persemaian untuk program konservasi dan restorasi. Saya juga mengerjakan proyek penginderaan jauh untuk mengidentifikasi area prioritas restorasi ekologi, menjadi pemandu trip ekologi, dan memberikan pelatihan alur kerja pemetaan untuk survei pohon langka.</p>
+      <p>Sebelumnya, saya bergabung dalam magang MBKM dengan KLHK sebagai Pendamping Perhutanan Sosial di Sumatera Utara — membantu pengelolaan hutan berbasis masyarakat dan mengembangkan database spasial untuk HKM Muara Indah Jaya Mandiri. Saya juga membuat konten edukasi tentang GIS, penginderaan jauh, dan analisis data ekologi.</p>
+    </span>
+  </div>
+</section>
+
+<!-- RESEARCH INTERESTS -->
+<section id="research">
+  <div class="sec-head">
+    <span class="sec-head-prefix">##</span>
+    <h2><span data-en>Research Interests</span><span data-id>Minat Penelitian</span></h2>
+    <div class="sec-head-line"></div>
+  </div>
+  <div class="ri-grid">
+    <div class="ri-card"><div class="ri-dot"></div><div class="ri-text"><span data-en>Remote sensing for forestry</span><span data-id>Penginderaan jauh untuk kehutanan</span></div></div>
+    <div class="ri-card"><div class="ri-dot"></div><div class="ri-text"><span data-en>Forest carbon modeling</span><span data-id>Pemodelan karbon hutan</span></div></div>
+    <div class="ri-card"><div class="ri-dot"></div><div class="ri-text"><span data-en>Biomass estimation</span><span data-id>Estimasi biomassa</span></div></div>
+    <div class="ri-card"><div class="ri-dot"></div><div class="ri-text"><span data-en>Mangrove ecosystems</span><span data-id>Ekosistem mangrove</span></div></div>
+    <div class="ri-card"><div class="ri-dot"></div><div class="ri-text"><span data-en>Ecological modeling</span><span data-id>Pemodelan ekologi</span></div></div>
+    <div class="ri-card"><div class="ri-dot"></div><div class="ri-text"><span data-en>Restoration prioritization</span><span data-id>Prioritas restorasi</span></div></div>
+    <div class="ri-card"><div class="ri-dot"></div><div class="ri-text"><span data-en>Biodiversity conservation</span><span data-id>Konservasi keanekaragaman hayati</span></div></div>
+    <div class="ri-card"><div class="ri-dot"></div><div class="ri-text"><span data-en>Social forestry</span><span data-id>Perhutanan sosial</span></div></div>
+    <div class="ri-card"><div class="ri-dot"></div><div class="ri-text"><span data-en>Species distribution modeling</span><span data-id>Pemodelan distribusi spesies</span></div></div>
+    <div class="ri-card"><div class="ri-dot"></div><div class="ri-text"><span data-en>Geospatial applications for sustainability</span><span data-id>Aplikasi geospasial untuk keberlanjutan</span></div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-head">
+    <span class="sec-head-prefix">##</span>
+    <h2><span data-en>Work Experience</span><span data-id>Pengalaman Kerja</span></h2>
+    <div class="sec-head-line"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-org">
+        <img class="tl-logo" src="Alt_Logo_BRIN.png" alt="BRIN"/>
+        <span class="tl-org-name">Badan Riset dan Inovasi Nasional (BRIN)</span>
+      </div>
+      <div class="tl-role"><span data-en>Remote Sensing Research Assistant — ORHL 2026</span><span data-id>Asisten Peneliti Penginderaan Jauh — ORHL 2026</span></div>
+      <div class="tl-date">Jan 2026 – <span data-en>Present</span><span data-id>Sekarang</span> · Sumatera Selatan · Remote</div>
+      <div class="tl-desc"><span data-en>Multitemporal land cover classification using Google Earth Engine for ORHL program research outputs. Spatial analysis and scientific visualization.</span><span data-id>Klasifikasi tutupan lahan multitemporal menggunakan Google Earth Engine untuk output penelitian program ORHL. Analisis spasial dan visualisasi ilmiah.</span></div>
+      <div class="tl-tags"><span class="tag">GEE</span><span class="tag">Python</span><span class="tag">QGIS</span><span class="tag">Land Cover</span></div>
     </div>
 
-    <div class="console-block">
-      <span class="cmd">$ research</span> <span class="flag">--focus</span> <span class="val">"Remote sensing for forestry"</span> \<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">--focus</span> <span class="val">"Forest carbon modeling"</span> \<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">--focus</span> <span class="val">"Biomass estimation"</span> \<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">--focus</span> <span class="val">"Mangrove ecosystems"</span> \<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">--focus</span> <span class="val">"Ecological modeling"</span> \<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">--focus</span> <span class="val">"Restoration prioritization"</span> \<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">--focus</span> <span class="val">"Biodiversity conservation"</span> \<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">--focus</span> <span class="val">"Social forestry"</span> \<br>
-      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="flag">--focus</span> <span class="val">"Species distribution modeling"</span>
+    <div class="tl-item">
+      <div class="tl-org">
+        <img class="tl-logo" src="logouniku-removebg-preview.png" alt="Universitas Kuningan"/>
+        <span class="tl-org-name">Universitas Kuningan</span>
+      </div>
+      <div class="tl-role"><span data-en>GIS Laboratory Assistant</span><span data-id>Asisten Laboratorium GIS</span></div>
+      <div class="tl-date">Mar 2025 – May 2026 · 1 <span data-en>yr</span><span data-id>thn</span> 3 <span data-en>mo</span><span data-id>bln</span> · Kuningan</div>
+      <div class="tl-desc"><span data-en>Provided practical GIS &amp; remote sensing instruction for forestry students — georeferencing, DEM analysis, land cover classification, NDVI, LST, radiometric correction, and disaster risk mapping using ArcMap 10.8.</span><span data-id>Memberikan instruksi GIS &amp; penginderaan jauh praktis untuk mahasiswa kehutanan — georeferensing, analisis DEM, klasifikasi tutupan lahan, NDVI, LST, koreksi radiometrik, dan pemetaan risiko bencana menggunakan ArcMap 10.8.</span></div>
+      <div class="tl-tags"><span class="tag">ArcMap</span><span class="tag">QGIS</span><span class="tag">Remote Sensing</span><span class="tag">DEM</span><span class="tag">NDVI</span></div>
     </div>
-  </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="md-h2">Experience</div>
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="timeline-org">
-          <img class="org-logo" src="Alt_Logo_BRIN.png" alt="BRIN" />
-          <span class="org-name">BRIN RI</span>
-        </div>
-        <div class="timeline-role">Remote Sensing Research Assistant — ORHL 2026</div>
-        <div class="timeline-date">Jan 2026 – Present · Sumatera Selatan · Remote</div>
-        <div class="timeline-desc">Multitemporal land cover classification using Google Earth Engine; spatial analysis for ORHL program research outputs.</div>
+    <div class="tl-item">
+      <div class="tl-org">
+        <img class="tl-logo" src="logo_forum_pohon_langka.png" alt="FPLI"/>
+        <span class="tl-org-name">Forum Pohon Langka Indonesia (FPLI)</span>
       </div>
-
-      <div class="timeline-item">
-        <div class="timeline-org">
-          <img class="org-logo" src="logouniku-removebg-preview.png" alt="Universitas Kuningan" />
-          <span class="org-name">Universitas Kuningan</span>
-        </div>
-        <div class="timeline-role">GIS Laboratory Assistant</div>
-        <div class="timeline-date">Mar 2025 – May 2026 · Kuningan, Jawa Barat</div>
-        <div class="timeline-desc">Provided practical instruction in GIS and remote sensing for forestry students — covering georeferencing, DEM analysis, land cover classification, NDVI, LST, radiometric correction, and disaster risk mapping using ArcMap 10.8.</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-org">
-          <img class="org-logo" src="logouniku-removebg-preview.png" alt="Universitas Kuningan" />
-          <span class="org-name">Universitas Kuningan</span>
-        </div>
-        <div class="timeline-role">Remote Sensing Research Assistant</div>
-        <div class="timeline-date">Jul 2025 – Feb 2026 · Kuningan, Jawa Barat</div>
-        <div class="timeline-desc">Peer mentor for spatial analysis and modeling in forestry. Guided classmates in hydrological modeling, Maxent habitat suitability, raster-based modeling, and spectral statistics.</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-org">
-          <img class="org-logo" src="logo_forum_pohon_langka.png" alt="FPLI" />
-          <span class="org-name">Forum Pohon Langka Indonesia</span>
-        </div>
-        <div class="timeline-role">QGIS Training Mentor · Endangered Species Surveyor · GIS Analyst</div>
-        <div class="timeline-date">Jan 2026 – Feb 2026 · Gunung Tilu, Kuningan</div>
-        <div class="timeline-desc">Instructed GPS & QGIS field workflows; supervised rare tree species inventory; produced land cover, forest area, and landslide susceptibility maps for Bukit Barisan village rehabilitation program.</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-org">
-          <span class="org-name">Kementerian Lingkungan Hidup dan Kehutanan (KLHK)</span>
-        </div>
-        <div class="timeline-role">Social Forestry Facilitator — BPSKL Sumatera</div>
-        <div class="timeline-date">Sep 2024 – Dec 2024 · Sumatera Utara</div>
-        <div class="timeline-desc">MBKM Batch 7 — supported Muara Indah Jaya Mandiri group in Deli Serdang. Developed spatial database, drafted RKPS & RKT plans, conducted institutional and area analysis, organized community empowerment training.</div>
-      </div>
-
+      <div class="tl-role"><span data-en>QGIS Training Mentor &middot; Endangered Species Surveyor &middot; GIS Analyst</span><span data-id>Mentor Pelatihan QGIS &middot; Surveyor Spesies Langka &middot; Analis GIS</span></div>
+      <div class="tl-date">Jan 2026 – Feb 2026 · Gunung Tilu, Kuningan</div>
+      <div class="tl-desc"><span data-en>Instructed GPS &amp; QGIS field mapping workflows; supervised rare tree species inventory and conservation status assessment; produced land cover, forest area, and landslide susceptibility maps for Bukit Barisan village rehabilitation.</span><span data-id>Melatih alur kerja pemetaan lapangan GPS &amp; QGIS; mengawasi inventarisasi spesies pohon langka; menghasilkan peta tutupan lahan, kawasan hutan, dan kerentanan longsor untuk rehabilitasi desa Bukit Barisan.</span></div>
+      <div class="tl-tags"><span class="tag">QGIS</span><span class="tag">Field Survey</span><span class="tag">Conservation</span><span class="tag">Landslide Mapping</span></div>
     </div>
-  </section>
 
-  <!-- EDUCATION -->
-  <section id="education">
-    <div class="md-h2">Education</div>
-    <div class="timeline">
-      <div class="timeline-item">
-        <div class="timeline-org">
-          <img class="org-logo" src="logouniku-removebg-preview.png" alt="Universitas Kuningan" />
-          <span class="org-name">Universitas Kuningan</span>
-        </div>
-        <div class="timeline-role">S.Hut — Forestry</div>
-        <div class="timeline-date">2022 – 2026</div>
-        <div class="timeline-desc">Focus: Remote sensing for forestry, carbon stock estimation, mangrove AGB monitoring, GEE application development.</div>
+    <div class="tl-item">
+      <div class="tl-org">
+        <span class="tl-org-name">Kementerian Lingkungan Hidup dan Kehutanan (KLHK)</span>
       </div>
-      <div class="timeline-item">
-        <div class="timeline-org">
-          <img class="org-logo" src="LOGO-MAN-1-DARUSSALAM-copy-1-removebg-preview-300x300.png" alt="MAN 1 Ciamis" />
-          <span class="org-name">Madrasah Aliyah Negeri 1 Ciamis (Darussalam)</span>
-        </div>
-        <div class="timeline-role">Mathematics & Natural Science</div>
-        <div class="timeline-date">2019 – 2022</div>
-      </div>
+      <div class="tl-role"><span data-en>Social Forestry Facilitator — BPSKL Sumatera</span><span data-id>Pendamping Perhutanan Sosial — BPSKL Sumatera</span></div>
+      <div class="tl-date">Sep 2024 – Dec 2024 · Sumatera Utara · MBKM Batch 7</div>
+      <div class="tl-desc"><span data-en>Supported Muara Indah Jaya Mandiri group in Deli Serdang. Developed spatial database, drafted RKPS &amp; RKT plans, conducted institutional and area analysis, and organized community empowerment training. Completed 42 JP Social Forestry Facilitator competency training.</span><span data-id>Mendampingi kelompok Muara Indah Jaya Mandiri di Deli Serdang. Mengembangkan database spasial, menyusun RKPS &amp; RKT, melakukan analisis kelembagaan dan kawasan, serta menyelenggarakan pelatihan pemberdayaan masyarakat.</span></div>
+      <div class="tl-tags"><span class="tag">Social Forestry</span><span class="tag">Spatial DB</span><span class="tag">RKPS</span><span class="tag">Community</span></div>
     </div>
-  </section>
 
-  <!-- STACK -->
-  <section id="stack">
-    <div class="md-h2">Tech Stack</div>
+    <div class="tl-item">
+      <div class="tl-org">
+        <span class="tl-org-name">TikTok</span>
+      </div>
+      <div class="tl-role"><span data-en>GIS &amp; Remote Sensing Content Creator</span><span data-id>Kreator Konten GIS &amp; Penginderaan Jauh</span></div>
+      <div class="tl-date">Mar 2025 – Apr 2026 · Remote</div>
+      <div class="tl-desc"><span data-en>Tutorial-based educational content derived from real research workflows — GEE, QGIS, ArcGIS, R, Python. 2,100+ followers, 51K+ likes. Live discussions, mentoring, and paper reviews for applied geospatial learners.</span><span data-id>Konten edukasi berbasis tutorial dari alur kerja penelitian nyata — GEE, QGIS, ArcGIS, R, Python. 2.100+ pengikut, 51K+ likes. Diskusi live, mentoring, dan review paper untuk pelajar geospasial terapan.</span></div>
+      <div class="tl-tags"><span class="tag">GEE</span><span class="tag">QGIS</span><span class="tag">R</span><span class="tag">Python</span><span class="tag">Education</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-head">
+    <span class="sec-head-prefix">##</span>
+    <h2><span data-en>Education</span><span data-id>Pendidikan</span></h2>
+    <div class="sec-head-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-org">
+        <img class="tl-logo" src="logouniku-removebg-preview.png" alt="Uniku"/>
+        <span class="tl-org-name">Universitas Kuningan</span>
+      </div>
+      <div class="tl-role">S.Hut — <span data-en>Forestry</span><span data-id>Kehutanan</span></div>
+      <div class="tl-date">2022 – 2026</div>
+      <div class="tl-desc"><span data-en>Focus: Remote sensing for forestry, carbon stock estimation using Sentinel-2, mangrove AGB monitoring via GEE application development.</span><span data-id>Fokus: Penginderaan jauh untuk kehutanan, estimasi stok karbon menggunakan Sentinel-2, pemantauan AGB mangrove melalui pengembangan aplikasi GEE.</span></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-org">
+        <img class="tl-logo" src="LOGO-MAN-1-DARUSSALAM-copy-1-removebg-preview-300x300.png" alt="MAN 1 Ciamis"/>
+        <span class="tl-org-name">MAN 1 Darussalam — Ciamis</span>
+      </div>
+      <div class="tl-role"><span data-en>Mathematics &amp; Natural Science</span><span data-id>IPA — Matematika &amp; Ilmu Pengetahuan Alam</span></div>
+      <div class="tl-date">2019 – 2022</div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack">
+  <div class="sec-head">
+    <span class="sec-head-prefix">##</span>
+    <h2>Tech Stack</h2>
+    <div class="sec-head-line"></div>
+  </div>
+  <div class="stack-wrap">
     <table class="stack-table">
       <thead>
         <tr>
-          <th>Category</th>
+          <th><span data-en>Category</span><span data-id>Kategori</span></th>
           <th>🐍 Python</th>
           <th>📊 R</th>
           <th>🛠️ Software / GIS</th>
@@ -607,187 +440,253 @@
       </thead>
       <tbody>
         <tr>
-          <td>Data & ML</td>
-          <td><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Scikit-Learn</span></td>
-          <td><span class="tag">Tidyverse</span><span class="tag">Caret</span><span class="tag">dismo</span></td>
-          <td><span class="tag">JASP</span></td>
+          <td>Data &amp; ML</td>
+          <td><span class="pill">NumPy</span><span class="pill">Pandas</span><span class="pill">Scikit-Learn</span></td>
+          <td><span class="pill">Tidyverse</span><span class="pill">Caret</span><span class="pill">dismo</span></td>
+          <td><span class="pill">JASP</span></td>
         </tr>
         <tr>
           <td>Geospatial</td>
-          <td><span class="tag">Rasterio</span><span class="tag">Geemap</span><span class="tag">Cartoee</span><span class="tag">Cartopy</span></td>
-          <td><span class="tag">Terra</span><span class="tag">Vegan</span><span class="tag">RStoolbox</span><span class="tag">Landscapemetrics</span></td>
-          <td><span class="tag">QGIS</span><span class="tag">ESA SNAP</span><span class="tag">MaxEnt</span><span class="tag">ArcGIS</span><span class="tag">IDRISI TerrSet</span></td>
+          <td><span class="pill">Rasterio</span><span class="pill">Geemap</span><span class="pill">Cartoee</span><span class="pill">Cartopy</span></td>
+          <td><span class="pill">Terra</span><span class="pill">Vegan</span><span class="pill">RStoolbox</span><span class="pill">Landscapemetrics</span></td>
+          <td><span class="pill">QGIS</span><span class="pill">ESA SNAP</span><span class="pill">MaxEnt</span><span class="pill">ArcGIS</span><span class="pill">IDRISI TerrSet</span><span class="pill">SEXI-FS</span></td>
         </tr>
         <tr>
           <td>Visualization</td>
-          <td><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Pillow</span><span class="tag">PyQt5</span></td>
-          <td><span class="tag">ggplot2</span><span class="tag">Tidyplot</span></td>
-          <td><span class="tag">RStudio</span><span class="tag">Positron</span></td>
+          <td><span class="pill">Matplotlib</span><span class="pill">Seaborn</span><span class="pill">Pillow</span><span class="pill">PyQt5</span></td>
+          <td><span class="pill">ggplot2</span><span class="pill">Tidyplot</span></td>
+          <td><span class="pill">RStudio</span><span class="pill">Positron</span></td>
         </tr>
         <tr>
           <td>Cloud / GEE</td>
-          <td colspan="2"><span class="tag">Google Earth Engine JS API</span><span class="tag">Google Colab</span><span class="tag">geemap</span></td>
-          <td><span class="tag">GEE Code Editor</span></td>
+          <td colspan="2"><span class="pill">GEE JS API</span><span class="pill">Google Colab</span><span class="pill">geemap</span><span class="pill">PyQGIS</span></td>
+          <td><span class="pill">GEE Code Editor</span></td>
         </tr>
       </tbody>
     </table>
-  </section>
+  </div>
+</section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="md-h2">Featured Projects</div>
-    <div class="project-grid">
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-head">
+    <span class="sec-head-prefix">##</span>
+    <h2><span data-en>Featured Projects</span><span data-id>Proyek Unggulan</span></h2>
+    <div class="sec-head-line"></div>
+  </div>
+  <div class="proj-grid">
+    <a class="proj-card" href="https://plugins.qgis.org/plugins/qrviz/" target="_blank">
+      <div class="proj-type">QGIS PLUGIN</div>
+      <div class="proj-title">RasterViz (qrviz)</div>
+      <div class="proj-desc"><span data-en>Publication-quality scientific raster rendering plugin built with PyQGIS, Matplotlib &amp; PyQt5. Available on the official QGIS plugin repository.</span><span data-id>Plugin rendering raster ilmiah berkualitas publikasi yang dibangun dengan PyQGIS, Matplotlib &amp; PyQt5. Tersedia di repositori plugin QGIS resmi.</span></div>
+      <div class="proj-foot"><span class="proj-stack">Python · QGIS · Matplotlib</span><span class="proj-arrow">↗</span></div>
+    </a>
+    <a class="proj-card" href="https://github.com/Defani/EE-SPECTRAL-EXPLORATION" target="_blank">
+      <div class="proj-type">EARTH ENGINE APP</div>
+      <div class="proj-title">EE Spectral Exploration</div>
+      <div class="proj-desc"><span data-en>GUI App for multi-sensor vegetation index computation, thresholding, and area statistics.</span><span data-id>Aplikasi GUI untuk komputasi indeks vegetasi multi-sensor, thresholding, dan statistik area.</span></div>
+      <div class="proj-foot"><span class="proj-stack">JavaScript · Earth Engine API</span><span class="proj-arrow">↗</span></div>
+    </a>
+    <a class="proj-card" href="https://github.com/Defani/GEEDEF-Land-Cover-Classification-Tools" target="_blank">
+      <div class="proj-type">CLOUD GIS TOOL</div>
+      <div class="proj-title">GEEDEF LULC Tools</div>
+      <div class="proj-desc"><span data-en>Interactive land cover classification tool built inside the GEE Code Editor for accelerated supervised mapping workflows.</span><span data-id>Alat klasifikasi tutupan lahan interaktif yang dibangun di GEE Code Editor untuk alur kerja pemetaan terbimbing yang dipercepat.</span></div>
+      <div class="proj-foot"><span class="proj-stack">JavaScript · Random Forest</span><span class="proj-arrow">↗</span></div>
+    </a>
+    <a class="proj-card" href="https://github.com/Defani/Map-Biomas-Land-cover-Style-QGIS" target="_blank">
+      <div class="proj-type">QGIS STYLE LIBRARY</div>
+      <div class="proj-title">MapBiomas ID Col 3.0 QML</div>
+      <div class="proj-desc"><span data-en>Permanent QGIS Style Library mapping pixel values directly to official MapBiomas ATBD guidelines for Indonesia.</span><span data-id>Perpustakaan Gaya QGIS permanen yang memetakan nilai piksel langsung ke panduan ATBD MapBiomas resmi untuk Indonesia.</span></div>
+      <div class="proj-foot"><span class="proj-stack">QGIS · QML · Cartography</span><span class="proj-arrow">↗</span></div>
+    </a>
+  </div>
 
-      <a class="project-card" href="https://plugins.qgis.org/plugins/qrviz/" target="_blank">
-        <div class="project-icon">🧩</div>
-        <div class="project-title">RasterViz (QGIS Plugin)</div>
-        <div class="project-desc">Publication-quality scientific raster rendering plugin natively built with PyQGIS, Matplotlib, and PyQt5.</div>
-        <div class="project-stack">Python · QGIS · Matplotlib</div>
-      </a>
+  <div class="sec-head" style="margin-top:1.8rem;">
+    <span class="sec-head-prefix">###</span>
+    <h2><span data-en>GEE Web Applications</span><span data-id>Aplikasi Web GEE</span></h2>
+    <div class="sec-head-line"></div>
+  </div>
+  <div class="app-list">
+    <a class="app-item" href="https://defaniarman.users.earthengine.app/view/ee-chirps-rainmapper" target="_blank">
+      <div class="app-icon">🌧️</div>
+      <div>
+        <div class="app-name">EE CHIRPS RainMapper</div>
+        <div class="app-desc"><span data-en>WebGIS for climatology using ~5km CHIRPS dataset — AOI spatial analysis, timelapse GIF generator, GeoTIFF export.</span><span data-id>WebGIS untuk klimatologi menggunakan dataset CHIRPS ~5km — analisis spasial AOI, generator GIF timelapse, ekspor GeoTIFF.</span></div>
+        <div class="app-stack">JavaScript · Earth Engine API</div>
+      </div>
+      <div class="app-ext">↗</div>
+    </a>
+    <a class="app-item" href="https://defaniarman.users.earthengine.app/view/gee-caimapper" target="_blank">
+      <div class="app-icon">💧</div>
+      <div>
+        <div class="app-name">CaiMapper: Dynamic Water Extraction</div>
+        <div class="app-desc"><span data-en>Automated surface water detection using Landsat 8 &amp; Sentinel-2 with NDWI, MNDWI, AWEI and dynamic thresholding.</span><span data-id>Deteksi air permukaan otomatis menggunakan Landsat 8 &amp; Sentinel-2 dengan NDWI, MNDWI, AWEI dan thresholding dinamis.</span></div>
+        <div class="app-stack">JavaScript · Earth Engine API</div>
+      </div>
+      <div class="app-ext">↗</div>
+    </a>
+    <a class="app-item" href="https://defaniarman.users.earthengine.app/view/patratani-land-cover-classifier" target="_blank">
+      <div class="app-icon">🌳</div>
+      <div>
+        <div class="app-name">Patratani RF Classifier</div>
+        <div class="app-desc"><span data-en>On-the-fly LULC mapping using Sentinel-2A and Random Forest — MapBiomas-compatible index extraction and accuracy assessment.</span><span data-id>Pemetaan LULC real-time menggunakan Sentinel-2A dan Random Forest — ekstraksi indeks kompatibel MapBiomas dan penilaian akurasi.</span></div>
+        <div class="app-stack">JavaScript · Random Forest</div>
+      </div>
+      <div class="app-ext">↗</div>
+    </a>
+    <a class="app-item" href="https://defaniarman.users.earthengine.app/view/s2-spectral-calc" target="_blank">
+      <div class="app-icon">🧮</div>
+      <div>
+        <div class="app-name">S2 Spectral Calc</div>
+        <div class="app-desc"><span data-en>Minimalist WebGIS dashboard for Sentinel-2 index extraction, interactive raster calculator, Auto-Stretch, and GeoTIFF export.</span><span data-id>Dashboard WebGIS minimalis untuk ekstraksi indeks Sentinel-2, kalkulator raster interaktif, Auto-Stretch, dan ekspor GeoTIFF.</span></div>
+        <div class="app-stack">JavaScript · Earth Engine API</div>
+      </div>
+      <div class="app-ext">↗</div>
+    </a>
+    <a class="app-item" href="https://defaniarman.users.earthengine.app/view/spectral-view-patratani" target="_blank">
+      <div class="app-icon">🛰️</div>
+      <div>
+        <div class="app-name">Patratani Spectral View</div>
+        <div class="app-desc"><span data-en>Environmental monitoring platform visualizing NDVI, NDWI, NDMI with time-frame sliders and cloud-cover filters.</span><span data-id>Platform pemantauan lingkungan yang memvisualisasikan NDVI, NDWI, NDMI dengan slider rentang waktu dan filter tutupan awan.</span></div>
+        <div class="app-stack">JavaScript · Earth Engine API</div>
+      </div>
+      <div class="app-ext">↗</div>
+    </a>
+  </div>
+</section>
 
-      <a class="project-card" href="https://github.com/Defani/EE-SPECTRAL-EXPLORATION" target="_blank">
-        <div class="project-icon">🛰️</div>
-        <div class="project-title">EE Spectral Exploration</div>
-        <div class="project-desc">Google Earth Engine GUI App for multi-sensor vegetation index computation, thresholding, and area statistics.</div>
-        <div class="project-stack">JavaScript · Earth Engine API</div>
-      </a>
-
-      <a class="project-card" href="https://github.com/Defani/GEEDEF-Land-Cover-Classification-Tools" target="_blank">
-        <div class="project-icon">🌍</div>
-        <div class="project-title">GEEDEF LULC Tools</div>
-        <div class="project-desc">Cloud-based interactive land cover classification tool in GEE Code Editor for supervised mapping workflows.</div>
-        <div class="project-stack">JavaScript · Random Forest</div>
-      </a>
-
-      <a class="project-card" href="https://github.com/Defani/Map-Biomas-Land-cover-Style-QGIS" target="_blank">
-        <div class="project-icon">🎨</div>
-        <div class="project-title">MapBiomas ID Col 3.0 QML</div>
-        <div class="project-desc">Permanent QGIS Style Library mapping pixel values to official MapBiomas ATBD guidelines for Indonesia.</div>
-        <div class="project-stack">QGIS · QML · Cartography</div>
-      </a>
-
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="sec-head">
+    <span class="sec-head-prefix">##</span>
+    <h2><span data-en>Licenses &amp; Certifications</span><span data-id>Lisensi &amp; Sertifikasi</span></h2>
+    <div class="sec-head-line"></div>
+  </div>
+  <div class="cert-grid">
+    <div class="cert-card fao">
+      <div class="cert-name"><span data-en>MRV for Environmental Integrity</span><span data-id>MRV untuk Integritas Lingkungan</span></div>
+      <div class="cert-issuer">FAO eLearning Academy</div>
+      <div class="cert-date">Apr 2024</div>
     </div>
-
-    <div class="md-h3">GEE Web Applications</div>
-    <div class="app-list">
-
-      <a class="app-item" href="https://defaniarman.users.earthengine.app/view/ee-chirps-rainmapper" target="_blank">
-        <div class="app-emoji">🌧️</div>
-        <div class="app-info">
-          <div class="app-name">EE CHIRPS RainMapper</div>
-          <div class="app-desc">WebGIS for climatology analysis using CHIRPS dataset — AOI-based spatial analysis, timelapse GIF generator, GeoTIFF export.</div>
-        </div>
-      </a>
-
-      <a class="app-item" href="https://defaniarman.users.earthengine.app/view/gee-caimapper" target="_blank">
-        <div class="app-emoji">💧</div>
-        <div class="app-info">
-          <div class="app-name">CaiMapper: Dynamic Water Extraction</div>
-          <div class="app-desc">Automated surface water detection using Landsat 8 & Sentinel-2. Integrates NDWI, MNDWI, AWEI with dynamic thresholding.</div>
-        </div>
-      </a>
-
-      <a class="app-item" href="https://defaniarman.users.earthengine.app/view/patratani-land-cover-classifier" target="_blank">
-        <div class="app-emoji">🌳</div>
-        <div class="app-info">
-          <div class="app-name">Patratani RF Classifier</div>
-          <div class="app-desc">On-the-fly LULC mapping using Sentinel-2A and Random Forest — MapBiomas-compatible index extraction, accuracy assessment.</div>
-        </div>
-      </a>
-
-      <a class="app-item" href="https://defaniarman.users.earthengine.app/view/s2-spectral-calc" target="_blank">
-        <div class="app-emoji">🧮</div>
-        <div class="app-info">
-          <div class="app-name">S2 Spectral Calc</div>
-          <div class="app-desc">Minimalist analytical WebGIS for on-the-fly Sentinel-2 index extraction, interactive raster calculator, Auto-Stretch, GeoTIFF export.</div>
-        </div>
-      </a>
-
-      <a class="app-item" href="https://defaniarman.users.earthengine.app/view/spectral-view-patratani" target="_blank">
-        <div class="app-emoji">🛰️</div>
-        <div class="app-info">
-          <div class="app-name">Patratani Spectral View</div>
-          <div class="app-desc">Environmental monitoring platform visualizing NDVI, NDWI, NDMI with adjustable time-frame sliders and cloud-cover filters.</div>
-        </div>
-      </a>
-
+    <div class="cert-card klhk">
+      <div class="cert-name"><span data-en>Social Forestry Facilitator — 42 JP</span><span data-id>Pendamping Perhutanan Sosial — 42 JP</span></div>
+      <div class="cert-issuer">KLHK — Pusdiklat SDM LHK</div>
+      <div class="cert-date">Sep 2024</div>
     </div>
-  </section>
-
-  <!-- CERTIFICATIONS -->
-  <section id="certs">
-    <div class="md-h2">Licenses & Certifications</div>
-    <div class="cert-grid">
-      <div class="cert-card">
-        <div class="cert-name">MRV for Environmental Integrity</div>
-        <div class="cert-issuer">FAO eLearning Academy</div>
-        <div class="cert-date">Apr 2024</div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-name">Social Forestry Facilitator Training</div>
-        <div class="cert-issuer">KLHK — Pusdiklat SDM LHK</div>
-        <div class="cert-date">Sep 2024 · 42 JP</div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-name">QGIS Training Mentor — Rare Tree Survey</div>
-        <div class="cert-issuer">Forum Pohon Langka Indonesia</div>
-        <div class="cert-date">Jan 2026 · ID: 003/FPLI-KD/II/2026</div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-name">R for Data Science</div>
-        <div class="cert-issuer">Cognitive Class</div>
-        <div class="cert-date">Jul 2025</div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-name">Processing SAR Data in ArcGIS Notebooks</div>
-        <div class="cert-issuer">Esri</div>
-        <div class="cert-date">Apr 2025</div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-name">Classifying Objects Using Deep Learning in ArcGIS Pro</div>
-        <div class="cert-issuer">Esri</div>
-        <div class="cert-date">Aug 2024</div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-name">Planetary Scale Earth Observation with GEE</div>
-        <div class="cert-issuer">Google</div>
-        <div class="cert-date">Jul 2024 · ID: 9718624</div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-name">Data Visualization With R</div>
-        <div class="cert-issuer">IBM</div>
-        <div class="cert-date">Jul 2024</div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-name">Microsoft Educator Trainer Academy</div>
-        <div class="cert-issuer">Microsoft</div>
-        <div class="cert-date">Jun 2024</div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-name">Intermediate Google Workspace for Education</div>
-        <div class="cert-issuer">Google</div>
-        <div class="cert-date">May 2024 · ID: 292082933</div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-name">How to Manage and Publish Research Data</div>
-        <div class="cert-issuer">Elsevier</div>
-        <div class="cert-date">Apr 2024</div>
-      </div>
-      <div class="cert-card">
-        <div class="cert-name">Measuring Land-Cover Change — ArcGIS Pro</div>
-        <div class="cert-issuer">Esri</div>
-        <div class="cert-date">Nov 2024</div>
-      </div>
+    <div class="cert-card fpli">
+      <div class="cert-name"><span data-en>QGIS Training Mentor — Rare Tree Survey</span><span data-id>Narasumber Pelatihan QGIS — Survei Pohon Langka</span></div>
+      <div class="cert-issuer">Forum Pohon Langka Indonesia</div>
+      <div class="cert-date">Jan 2026 · 003/FPLI-KD/II/2026</div>
     </div>
-  </section>
+    <div class="cert-card cogn">
+      <div class="cert-name">R for Data Science</div>
+      <div class="cert-issuer">Cognitive Class</div>
+      <div class="cert-date">Jul 2025</div>
+    </div>
+    <div class="cert-card esri">
+      <div class="cert-name">Processing SAR Data in ArcGIS Notebooks</div>
+      <div class="cert-issuer">Esri</div>
+      <div class="cert-date">Apr 2025</div>
+    </div>
+    <div class="cert-card esri">
+      <div class="cert-name">Classifying Objects Using Deep Learning — ArcGIS Pro</div>
+      <div class="cert-issuer">Esri</div>
+      <div class="cert-date">Aug 2024</div>
+    </div>
+    <div class="cert-card esri">
+      <div class="cert-name">Measuring Land-Cover Change — ArcGIS Pro</div>
+      <div class="cert-issuer">Esri</div>
+      <div class="cert-date">Nov 2024</div>
+    </div>
+    <div class="cert-card google">
+      <div class="cert-name">Planetary Scale Earth Observation with GEE</div>
+      <div class="cert-issuer">Google · ID: 9718624</div>
+      <div class="cert-date">Jul 2024</div>
+    </div>
+    <div class="cert-card ibm">
+      <div class="cert-name">Data Visualization With R</div>
+      <div class="cert-issuer">IBM</div>
+      <div class="cert-date">Jul 2024</div>
+    </div>
+    <div class="cert-card ms">
+      <div class="cert-name">Microsoft Educator Trainer Academy</div>
+      <div class="cert-issuer">Microsoft</div>
+      <div class="cert-date">Jun 2024</div>
+    </div>
+    <div class="cert-card google">
+      <div class="cert-name">Intermediate Google Workspace for Education</div>
+      <div class="cert-issuer">Google · ID: 292082933</div>
+      <div class="cert-date">May 2024</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">How to Manage &amp; Publish Research Data</div>
+      <div class="cert-issuer">Elsevier</div>
+      <div class="cert-date">Apr 2024</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">Google Sheets — Advanced Topics</div>
+      <div class="cert-issuer">Google Cloud Skills Boost · ID: 8779303</div>
+      <div class="cert-date">Apr 2024</div>
+    </div>
+  </div>
+</section>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="tagline-footer">> life without biodiversity is nothing...</div>
-    <div>Defani Arman Alfitriansyah · Kuningan, West Java · defaniarman@gmail.com</div>
-  </footer>
+<footer>
+  <div class="footer-quote">> life without biodiversity is nothing... <span class="cursor"></span></div>
+  <div>Defani Arman Alfitriansyah · Kuningan, West Java · defaniarman@gmail.com · 20220710063@uniku.ac.id</div>
+</footer>
 
 </main>
 
+<script>
+/* ── LANGUAGE TOGGLE ── */
+function setLang(l){
+  document.body.className='lang-'+l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent===l.toUpperCase()));
+}
+
+/* ── GITHUB LIVE STATS ── */
+async function fetchGitHub(){
+  try{
+    const r=await fetch('https://api.github.com/users/Defani');
+    const d=await r.json();
+    const reposEl=document.getElementById('gh-repos');
+    if(reposEl&&d.public_repos!==undefined){
+      reposEl.textContent=d.public_repos;
+      document.getElementById('gh-repos-live').textContent='● live · github api';
+    }
+    /* fetch all repos to sum stars */
+    const r2=await fetch('https://api.github.com/users/Defani/repos?per_page=100');
+    const repos=await r2.json();
+    if(Array.isArray(repos)){
+      const stars=repos.reduce((s,x)=>s+(x.stargazers_count||0),0);
+      const starsEl=document.getElementById('gh-stars');
+      if(starsEl){
+        starsEl.textContent=stars;
+        document.getElementById('gh-live').textContent='● live · github api';
+      }
+    }
+  }catch(e){
+    const el=document.getElementById('gh-stars');
+    if(el)el.textContent='—';
+  }
+}
+fetchGitHub();
+
+/* ── MANUAL SOCIAL STATS ──
+   UPDATE THESE VALUES when you want to refresh your numbers.
+   TikTok/IG/LinkedIn don't expose public APIs.
+   Tip: run this site with a Cloudflare Worker or similar proxy to automate later. */
+const MANUAL_STATS={
+  tiktok_followers: '3.4K+',
+  tiktok_likes: '110.5+',
+  ig_followers: '1.4K',
+  linkedin_followers: '2.9K+ | 1K+connections',
+};
+document.getElementById('tt-followers').textContent=MANUAL_STATS.tiktok_followers;
+document.getElementById('tt-likes').textContent=MANUAL_STATS.tiktok_likes;
+document.getElementById('ig-followers').textContent=MANUAL_STATS.ig_followers;
+document.getElementById('li-followers').textContent=MANUAL_STATS.linkedin_followers;
+</script>
 </body>
 </html>
